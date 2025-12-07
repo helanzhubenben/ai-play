@@ -39,13 +39,13 @@ export default function ConfigPanel() {
                 llmConfig: {
                     provider: llmProvider,
                     model: llmProvider === 'openai' ? 'gpt-4'
-                        : llmProvider === 'gemini' ? 'gemini-pro'
+                        : llmProvider === 'gemini' ? 'gemini-2.5-pro'
                             : llmProvider === 'deepseek' ? 'deepseek-chat'
-                                : llmProvider === 'moonshot' ? 'moonshot-v1-8k'
-                                    : llmProvider === 'doubao' ? 'doubao-pro-4k'
-                                        : llmProvider === 'claude' ? 'claude-3-opus-20240229'
-                                            : llmProvider === 'grok' ? 'grok-1'
-                                                : llmProvider === 'qwen' ? 'qwen-turbo'
+                                : llmProvider === 'moonshot' ? 'kimi-k2-thinking'
+                                    : llmProvider === 'doubao' ? 'doubao-seed-1-6-251015'
+                                        : llmProvider === 'claude' ? 'claude-4-sonnet'
+                                            : llmProvider === 'grok' ? 'grok-4'
+                                                : llmProvider === 'qwen' ? 'qwen3-max'
                                                     : 'mock',
                     apiKey: apiKey
                 }
@@ -69,7 +69,7 @@ export default function ConfigPanel() {
     };
 
     return (
-        <div className="h-full overflow-y-auto custom-scrollbar p-3 bg-slate-900 text-slate-100 border-r border-slate-700 w-60 flex-shrink-0">
+        <div className="h-full overflow-y-auto custom-scrollbar p-3 bg-slate-900 text-slate-100 border-r border-slate-700 w-60 min-w-[15rem] max-w-[15rem] flex-shrink-0 overflow-x-hidden">
             <h2 className="text-lg font-bold mb-4 text-purple-400">Game Setup</h2>
 
             {/* Rules Section */}
@@ -84,7 +84,7 @@ export default function ConfigPanel() {
                     {rules.length === 0 && <div className="text-xs text-slate-500 text-center py-2">No rules added yet.</div>}
                     {rules.map(rule => (
                         <div key={rule.id} className="flex items-center justify-between bg-slate-800 p-2 rounded text-sm border border-slate-700/50">
-                            <span className="flex-1 w-0 min-w-0 whitespace-pre-wrap break-words pr-2 text-xs leading-relaxed">{rule.content}</span>
+                            <span className="flex-1 w-0 min-w-0 whitespace-pre-wrap break-all pr-2 text-xs leading-relaxed">{rule.content}</span>
                             <button onClick={() => removeRule(rule.id)} className="text-red-400 hover:text-red-300 flex-shrink-0">
                                 <Trash2 size={14} />
                             </button>
@@ -253,7 +253,7 @@ export default function ConfigPanel() {
                     <Settings size={18} /> Global API Keys
                 </h3>
                 <div className="space-y-2">
-                    {['openai', 'gemini', 'deepseek', 'moonshot'].map(provider => (
+                    {['openai', 'gemini', 'deepseek', 'moonshot', 'doubao', 'claude', 'grok', 'qwen'].map(provider => (
                         <div key={provider} className="flex flex-col gap-1">
                             <label className="text-xs text-slate-500 uppercase">{provider}</label>
                             <input
